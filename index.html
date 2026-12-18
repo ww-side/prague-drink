@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="description" content="A walking pub crawl through Malá Strana and the Old Town, with sights along the way." />
+    <title>Prague Pub Crawl</title>
+    <!-- Start the map's network work while the JS downloads: open the connection, then fetch the
+         style and tile index MapLibre would otherwise request one after the other. -->
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link rel="preload" href="https://tiles.openfreemap.org/styles/positron" as="fetch" crossorigin />
+    <link rel="preload" href="https://tiles.openfreemap.org/planet" as="fetch" crossorigin />
+    <!-- Label glyphs (Latin + Czech diacritics) for the single font MapView.tsx uses. -->
+    <link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" as="fetch" crossorigin />
+    <link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/256-511.pbf" as="fetch" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

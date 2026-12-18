@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --color-ink: #37352f;
+  --color-muted: #787774;
+  --color-line: #e9e9e7;
+  --color-surface: #f7f7f5;
+  --color-hover: #efefed;
+  --color-me: #2563eb; /* your-location dot */
+}
+
+html,
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- MapLibre, Notion-style ---------- */
+
+.maplibregl-map {
+  font: inherit;
+  background: var(--color-surface);
+}
+
+.maplibregl-ctrl-top-right {
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+}
+
+.maplibregl-ctrl-group,
+.maplibregl-ctrl-group:not(:empty) {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-line);
+}
+.maplibregl-ctrl-group button:not(:disabled):hover {
+  background: var(--color-hover);
+}
+.maplibregl-ctrl-attrib {
+  color: var(--color-muted);
+}
+
+.maplibregl-popup-content {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(15 15 15 / 0.08);
+  font: inherit;
+}
+.maplibregl-popup-close-button {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  color: var(--color-muted);
+  border-radius: 6px;
+}
+.maplibregl-popup-close-button:hover {
+  background: var(--color-hover);
+}
+
+/* Markers: 44px transparent tap target around a 28px pin. */
+.stop-icon {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+/* Stacking: metro < sights < pubs/restaurants/groups < selected stop and "you" < popups. */
+.stop-icon.is-sight {
+  z-index: 1;
+}
+.stop-icon,
+.stop-cluster {
+  z-index: 2;
+}
+.stop-icon.is-active,
+.me-marker {
+  z-index: 3;
+}
+.maplibregl-popup {
+  z-index: 4;
+}
+.stop-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid; /* colours come from KIND in locations.ts */
+  border-radius: 9999px;
+  font: 600 12px/1 var(--font-sans);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 150ms ease;
+}
+.is-compact .stop-pin {
+  width: 20px;
+  height: 20px;
+  border-width: 1.5px;
+}
+.is-compact .stop-pin svg {
+  width: 11px;
+  height: 11px;
+}
+.stop-icon:hover .stop-pin,
+.stop-icon.is-active .stop-pin {
+  transform: scale(1.2);
+}
+.stop-icon.is-active .stop-pin {
+  box-shadow:
+    0 0 0 3px rgb(55 53 47 / 0.18),
+    0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+/* "Show my location" control and the user's position. Blue on purpose: the one colour on a
+   monochrome map, so "you" can't be mistaken for a black pub marker. */
+.locate-btn {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+}
+.locate-btn .locate-core {
+  fill: none;
+}
+.locate-btn.is-on {
+  color: var(--color-me);
+}
+.locate-btn.is-on .locate-core {
+  fill: currentColor;
+}
+
+.me-marker {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.me-halo {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(37 99 235 / 0.12);
+  border: 1px solid rgb(37 99 235 / 0.3);
+}
+.me-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  background: var(--color-me);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+/* A group of nearby stops: tap to zoom in until they separate. */
+.stop-cluster {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.stop-cluster-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 2px solid #191919;
+  border-radius: 9999px;
+  background: #fff;
+  color: #191919;
+  font: 600 13px/1 var(--font-sans);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 150ms ease;
+}
+.stop-cluster.has-drinks .stop-cluster-pin {
+  border-color: #fff;
+  background: #191919;
+  color: #fff;
+}
+.is-compact .stop-cluster-pin {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-width: 1.5px;
+  font-size: 11px;
+}
+.is-compact .stop-cluster-pin svg {
+  width: 10px;
+  height: 10px;
+}
+.stop-cluster:hover .stop-cluster-pin {
+  transform: scale(1.1);
+}
+
+/* Metro stations: one coloured letter per line, name shown from street level. */
+.metro-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.metro-pin {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.metro-line {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #fff;
+  border-radius: 9999px;
+  color: #191919;
+  font: 700 10px/1 var(--font-sans);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.metro-pin .metro-line + .metro-line {
+  margin-left: -4px;
+}
+.maplibregl-popup .metro-line {
+  border-color: transparent;
+  box-shadow: none;
+}
+.metro-name {
+  position: absolute;
+  left: calc(100% + 4px);
+  white-space: nowrap;
+  font: 500 11px/1 var(--font-sans);
+  color: var(--color-ink);
+  text-shadow:
+    0 0 2px #fff,
+    0 0 2px #fff,
+    0 0 3px #fff;
+  pointer-events: none;
+}
+.is-compact .metro-name {
+  display: none;
+}

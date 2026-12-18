@@ -1,0 +1,10 @@
+export const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
+export const FONT = 'Noto Sans Regular' // must match the glyph preloads in index.html
+export const ROUTE_COLOR = '#191919'
+export const CLUSTER_PX = 44
+export const COMPACT_BELOW_ZOOM = 15
+export const POPUP_LIFT = 90
+export const FOCUS_ZOOM = 17
+export const ME_ZOOM = 16
+export const CLUSTER_MAX_ZOOM = 17
+export const CLUSTER_PAD = 40
