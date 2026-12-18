@@ -1,0 +1,51 @@
+/* Notion-style MapLibre controls and popups. Imported right after maplibre-gl.css, so these
+   equal-specificity overrides always load after it (in dev, and as the dependent lazy chunk in builds). */
+
+.maplibregl-map {
+  font: inherit;
+  background: var(--color-surface);
+}
+
+.maplibregl-ctrl-top-right {
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+}
+
+.maplibregl-ctrl-group,
+.maplibregl-ctrl-group:not(:empty) {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-line);
+}
+.maplibregl-ctrl-group button:not(:disabled):hover {
+  background: var(--color-hover);
+}
+.maplibregl-ctrl-attrib {
+  color: var(--color-muted);
+}
+
+.maplibregl-popup-content {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(15 15 15 / 0.08);
+  font: inherit;
+}
+.maplibregl-popup-close-button {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  color: var(--color-muted);
+  border-radius: 6px;
+}
+.maplibregl-popup-close-button:hover {
+  background: var(--color-hover);
+}

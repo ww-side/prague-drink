@@ -9,6 +9,7 @@ import {
   type PaddingOptions,
 } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import './map-theme.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { isLive, MapContext, markRemoved } from './context'
