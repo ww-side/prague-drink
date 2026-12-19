@@ -1,6 +1,6 @@
 # Prague Pub Crawl
 
-A walking pub crawl through Malá Strana and the Old Town on a real street map, styled in black, grey and white. It has 6 pubs (black) and 1 restaurant (grey), each with live “open now” hours, and 21 sights along the way (white). It shows a black street-level walking route with its distance and walking time. If you allow it, your own position appears on the map.
+A walking pub crawl through Malá Strana and the Old Town on a real street map, styled in black, grey and white. It has 7 pubs (black) and 1 restaurant (grey), each with live “open now” hours, and 24 sights along the way (white). It shows a black street-level walking route with its distance and walking time. If you allow it, your own position appears on the map.
 
 Vite + React + TypeScript + Tailwind CSS v4 + MapLibre GL. There is no backend and no API keys.
 
